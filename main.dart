@@ -1,65 +1,65 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const NotesApp());
+void main() => runApp(const Wel());
 
-class Note {
-  String title;
-  String text;
-  bool important;
+class Novik {
+  String wel;
+  String lolkek;
+  bool seal;
 
-  Note({required this.title, required this.text, this.important = false});
+  Novik({required this.wel, required this.lolkek, this.seal = false});
 }
 
-class NotesApp extends StatelessWidget {
-  const NotesApp({super.key});
+class Wel extends StatelessWidget {
+  const Wel({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Заметки',
       theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
-      home: const NotesPage(),
+      home: const Lolkek(),
     );
   }
 }
 
-class NotesPage extends StatefulWidget {
-  const NotesPage({super.key});
+class Lolkek extends StatefulWidget {
+  const Lolkek({super.key});
 
   @override
-  State<NotesPage> createState() => _NotesPageState();
+  State<Lolkek> createState() => _LolkekState();
 }
 
-class _NotesPageState extends State<NotesPage> {
-  final List<Note> notes = [];
+class _LolkekState extends State<Lolkek> {
+  final List<Novik> novikList = [];
 
   Future<void> _add() async {
-    final result = await Navigator.push<Note>(
+    final novikNew = await Navigator.push<Novik>(
       context,
-      MaterialPageRoute(builder: (_) => const EditPage()),
+      MaterialPageRoute(builder: (_) => const SealEdit()),
     );
-    if (result != null) {
-      setState(() => notes.add(result));
+    if (novikNew != null) {
+      setState(() => novikList.add(novikNew));
     }
   }
 
-  Future<void> _edit(Note note) async {
-    final result = await Navigator.push<Note>(
+  Future<void> _edit(Novik novik) async {
+    final novikNew = await Navigator.push<Novik>(
       context,
-      MaterialPageRoute(builder: (_) => EditPage(note: note)),
+      MaterialPageRoute(builder: (_) => SealEdit(novik: novik)),
     );
-    if (result != null) {
+    if (novikNew != null) {
       setState(() {
-        note.title = result.title;
-        note.text = result.text;
+        novik.wel = novikNew.wel;
+        novik.lolkek = novikNew.lolkek;
       });
     }
   }
 
-  void _view(Note note) {
+  void _view(Novik novik) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => ViewPage(note: note)),
+      MaterialPageRoute(builder: (_) => Seal(novik: novik)),
     );
   }
 
@@ -67,14 +67,14 @@ class _NotesPageState extends State<NotesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Заметки')),
-      body: notes.isEmpty
+      body: novikList.isEmpty
           ? const Center(child: Text('Заметок пока нет'))
           : ListView.builder(
-              itemCount: notes.length,
+              itemCount: novikList.length,
               itemBuilder: (context, index) {
-                final note = notes[index];
+                final novik = novikList[index];
                 return Dismissible(
-                  key: ObjectKey(note),
+                  key: ObjectKey(novik),
                   background: Container(
                     color: Colors.green,
                     alignment: Alignment.centerLeft,
@@ -89,28 +89,28 @@ class _NotesPageState extends State<NotesPage> {
                   ),
                   confirmDismiss: (direction) async {
                     if (direction == DismissDirection.startToEnd) {
-                      setState(() => note.important = false);
+                      setState(() => novik.seal = false);
                       return false;
                     }
                     return true;
                   },
                   onDismissed: (_) {
-                    setState(() => notes.remove(note));
+                    setState(() => novikList.remove(novik));
                   },
                   child: Card(
-                    color: note.important ? Colors.amber.shade100 : null,
+                    color: novik.seal ? Colors.amber.shade100 : null,
                     child: InkWell(
-                      onTap: () => _view(note),
-                      onDoubleTap: () => setState(() => note.important = true),
-                      onLongPress: () => _edit(note),
+                      onTap: () => _view(novik),
+                      onDoubleTap: () => setState(() => novik.seal = true),
+                      onLongPress: () => _edit(novik),
                       child: ListTile(
-                        title: Text(note.title),
+                        title: Text(novik.wel),
                         subtitle: Text(
-                          note.text,
+                          novik.lolkek,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        trailing: note.important
+                        trailing: novik.seal
                             ? const Icon(Icons.star, color: Colors.orange)
                             : null,
                       ),
@@ -127,59 +127,59 @@ class _NotesPageState extends State<NotesPage> {
   }
 }
 
-class ViewPage extends StatelessWidget {
-  final Note note;
+class Seal extends StatelessWidget {
+  final Novik novik;
 
-  const ViewPage({super.key, required this.note});
+  const Seal({super.key, required this.novik});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(note.title)),
+      appBar: AppBar(title: Text(novik.wel)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: SingleChildScrollView(
-          child: Text(note.text, style: const TextStyle(fontSize: 18)),
+          child: Text(novik.lolkek, style: const TextStyle(fontSize: 18)),
         ),
       ),
     );
   }
 }
 
-class EditPage extends StatefulWidget {
-  final Note? note;
+class SealEdit extends StatefulWidget {
+  final Novik? novik;
 
-  const EditPage({super.key, this.note});
+  const SealEdit({super.key, this.novik});
 
   @override
-  State<EditPage> createState() => _EditPageState();
+  State<SealEdit> createState() => _SealEditState();
 }
 
-class _EditPageState extends State<EditPage> {
-  late final TextEditingController titleController;
-  late final TextEditingController textController;
+class _SealEditState extends State<SealEdit> {
+  late final TextEditingController welController;
+  late final TextEditingController lolkekController;
 
   @override
   void initState() {
     super.initState();
-    titleController = TextEditingController(text: widget.note?.title ?? '');
-    textController = TextEditingController(text: widget.note?.text ?? '');
+    welController = TextEditingController(text: widget.novik?.wel ?? '');
+    lolkekController = TextEditingController(text: widget.novik?.lolkek ?? '');
   }
 
   @override
   void dispose() {
-    titleController.dispose();
-    textController.dispose();
+    welController.dispose();
+    lolkekController.dispose();
     super.dispose();
   }
 
   void _save() {
-    final title = titleController.text.trim();
-    final text = textController.text.trim();
-    if (title.isEmpty && text.isEmpty) return;
+    final wel = welController.text.trim();
+    final lolkek = lolkekController.text.trim();
+    if (wel.isEmpty && lolkek.isEmpty) return;
     Navigator.pop(
       context,
-      Note(title: title.isEmpty ? 'Без названия' : title, text: text),
+      Novik(wel: wel.isEmpty ? 'Без названия' : wel, lolkek: lolkek),
     );
   }
 
@@ -187,7 +187,7 @@ class _EditPageState extends State<EditPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.note == null ? 'Новая заметка' : 'Редактирование'),
+        title: Text(widget.novik == null ? 'Новая заметка' : 'Редактирование'),
         actions: [
           IconButton(onPressed: _save, icon: const Icon(Icons.check)),
         ],
@@ -197,13 +197,13 @@ class _EditPageState extends State<EditPage> {
         child: Column(
           children: [
             TextField(
-              controller: titleController,
+              controller: welController,
               decoration: const InputDecoration(labelText: 'Заголовок'),
             ),
             const SizedBox(height: 16),
             Expanded(
               child: TextField(
-                controller: textController,
+                controller: lolkekController,
                 maxLines: null,
                 expands: true,
                 textAlignVertical: TextAlignVertical.top,
